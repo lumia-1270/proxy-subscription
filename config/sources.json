@@ -1,0 +1,76 @@
+{
+  "sources": [
+    {
+      "format": "base64-links",
+      "id": "au1rxx",
+      "license": "MIT repo; node data third-party, attributed",
+      "reliability": 0.8,
+      "repo": "Au1rxx/free-vpn-subscriptions",
+      "url": "https://raw.githubusercontent.com/Au1rxx/free-vpn-subscriptions/main/output/v2ray-base64.txt"
+    },
+    {
+      "format": "plain-links",
+      "id": "freenodes",
+      "license": "MIT repo; node data third-party, attributed",
+      "reliability": 0.9,
+      "repo": "nostalume/FreeNodes",
+      "url": "https://raw.githubusercontent.com/nostalume/FreeNodes/main/nodes/merged.txt"
+    },
+    {
+      "format": "plain-links",
+      "id": "fastnodes",
+      "license": "MIT repo; node data third-party, attributed",
+      "reliability": 0.85,
+      "repo": "rtwo2/FastNodes",
+      "url": "https://raw.githubusercontent.com/rtwo2/FastNodes/outputs/sub/verified.txt"
+    },
+    {
+      "format": "plain-links",
+      "id": "multi-proxy",
+      "license": "MIT repo; node data third-party, attributed",
+      "reliability": 0.8,
+      "repo": "4n0nymou3/multi-proxy-config-fetcher",
+      "url": "https://raw.githubusercontent.com/4n0nymou3/multi-proxy-config-fetcher/main/configs/proxy_configs_tested.txt"
+    },
+    {
+      "format": "plain-links",
+      "id": "openray",
+      "license": "no repo license stated; subscription data only, attributed, no code copied",
+      "reliability": 0.75,
+      "repo": "sakha1370/OpenRay",
+      "url": "https://raw.githubusercontent.com/sakha1370/OpenRay/main/output/v2rayn.txt"
+    },
+    {
+      "format": "plain-links",
+      "id": "sub0",
+      "license": "MIT repo; node data third-party, attributed",
+      "reliability": 0.7,
+      "repo": "javadz501/SUB0",
+      "url": "https://raw.githubusercontent.com/javadz501/SUB0/main/configs/proxy_configs_tested.txt"
+    },
+    {
+      "format": "base64-links",
+      "id": "dabao",
+      "license": "no repo license stated; subscription data only, attributed, no code copied",
+      "reliability": 0.65,
+      "repo": "DaBao-Lee/V2RayN-NodeShare",
+      "url": "https://raw.githubusercontent.com/DaBao-Lee/V2RayN-NodeShare/main/base64"
+    },
+    {
+      "format": "auto",
+      "id": "v2rayaggregator",
+      "license": "GPL-3.0 repo; subscription data only, attributed, no code copied",
+      "reliability": 0.7,
+      "repo": "mahdibland/V2RayAggregator",
+      "url": "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity.txt"
+    },
+    {
+      "format": "auto",
+      "id": "nodesradar",
+      "license": "no repo license stated; subscription data only, attributed, no code copied",
+      "reliability": 0.7,
+      "repo": "nodesradar/nodesradar-en",
+      "url": "https://radarhub.top/v2ray.txt"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+[project]
+name = "proxy-subscription"
+version = "1.0.0"
+description = "Thin aggregator: re-tests public proxy nodes and publishes GitHub-hosted subscriptions"
+requires-python = ">=3.12"
+dependencies = ["pyyaml>=6.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
