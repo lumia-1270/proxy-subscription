@@ -9,6 +9,6 @@ if git diff --cached --quiet; then
   echo "publish: no dist changes"
   exit 0
 fi
-git commit -m "chore: update verified subscription $(date -u +%Y-%m-%dT%H:%MZ)"
+git commit -m "chore: update aggregated subscription $(date -u +%Y-%m-%dT%H:%MZ)"
 git push origin HEAD
 echo "publish: pushed"
