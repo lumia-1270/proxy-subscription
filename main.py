@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
-"""Fetch public proxy subscriptions, aggregate, publish. No node testing.
+"""Fetch public proxy subscriptions, aggregate, optionally test, publish.
 
 Pipeline: fetch upstream feeds -> parse -> structural security filter
-(literal IP/hostname patterns only; never connects to node servers, no
-DNS resolution of node hosts) -> dedupe -> select up to --limit nodes
-(round-robin across sources, Japan-labelled first within each source)
--> generate dist/clash.yaml, dist/clash-jp.yaml, dist/v2ray.txt,
-dist/status.json. The Clash profile ships url-test groups so the
-client measures and picks nodes itself. Outputs are only replaced when
-non-empty (last-known-good is preserved).
+(literal IP/hostname patterns only; no DNS resolution of node hosts)
+-> dedupe -> select up to --limit candidates (round-robin across
+sources, Japan-labelled first within each source).
+
+Without --test: publish the selected nodes as-is (fetch-aggregate).
+With --test (GitHub Actions): probe candidates through sing-box
+(general HTTPS -> YouTube/GPT -> speed), rank by tier then speed, and
+publish at most --publish-limit nodes. If nothing passes, exit nonzero
+without touching dist/ (last-known-good is preserved).
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 import urllib.request
@@ -84,6 +87,12 @@ def main() -> int:
     ap.add_argument("--dist", default=str(ROOT / "dist"))
     ap.add_argument("--limit", type=int, default=300,
                     help="max published nodes (default 300)")
+    ap.add_argument("--test", action="store_true",
+                    help="probe nodes via sing-box (Actions); rank by speed")
+    ap.add_argument("--sing-box", default=os.environ.get("SING_BOX", "sing-box"),
+                    help="sing-box binary path (env SING_BOX)")
+    ap.add_argument("--publish-limit", type=int, default=300,
+                    help="max published nodes when --test (default 300)")
     ap.add_argument("--publish", action="store_true",
                     help="after generating, commit+push dist/ via scripts/publish.sh")
     args = ap.parse_args()
@@ -91,11 +100,18 @@ def main() -> int:
 
     config = json.loads(Path(args.config).read_text())
     stats = {"generated_at": datetime.now(timezone.utc).isoformat(),
-             "tested": False,
-             "note": ("Nodes aggregated from upstream public sources and "
-                      "NOT individually tested from this machine. "
-                      "Use the Clash url-test group to measure locally."),
+             "tested": bool(args.test),
+             "note": ("Nodes tested in GitHub Actions (general HTTPS, "
+                      "YouTube, GPT, speed) and ranked by speed; runner "
+                      "location (mostly US/EU) may differ from your "
+                      "local network."
+                      if args.test else
+                      "Nodes aggregated from upstream public sources and "
+                      "NOT individually tested. Use the Clash url-test "
+                      "group to measure locally."),
              "sources": {}, "limit": args.limit}
+    if args.test:
+        stats["tested_from"] = "github-actions"
     by_source: dict[str, list[dict]] = {}
     for source in config["sources"]:
         sid = source["id"]
@@ -126,7 +142,17 @@ def main() -> int:
     emit_by_source = {
         sid: [n for n in deduped if n["source"] == sid and to_clash(n)]
         for sid in by_source}
-    selected = unique_names(select_nodes(emit_by_source, args.limit))
+    candidates = select_nodes(emit_by_source, args.limit)
+    if args.test:
+        from proxysub.tester import select_published, test_nodes
+        stats["testing"] = test_nodes(candidates, args.sing_box)
+        selected = select_published(candidates, args.publish_limit)
+        if not selected:
+            print("ERROR: no node passed testing; keeping last-known-good",
+                  file=sys.stderr)
+            return 1
+    else:
+        selected = unique_names(candidates)
     stats.update({
         "parsed_total": len(all_nodes),
         "after_structural_filter": len(filtered),
@@ -145,7 +171,7 @@ def main() -> int:
         return 1
 
     dist = Path(args.dist)
-    clash = clash_yaml(selected)
+    clash = clash_yaml(selected, tested=args.test)
     import yaml
     doc = yaml.safe_load(clash)
     assert doc and doc.get("proxies"), "generated clash.yaml has no proxies"
@@ -155,7 +181,7 @@ def main() -> int:
         "v2ray.txt": write_if_nonempty(dist / "v2ray.txt",
                                        v2ray_base64(selected)),
         "clash-jp.yaml": (write_if_nonempty(dist / "clash-jp.yaml",
-                                            clash_yaml(jp_nodes))
+                                            clash_yaml(jp_nodes, tested=args.test))
                           if jp_nodes else False),
     }
     stats["jp_published"] = len(jp_nodes)

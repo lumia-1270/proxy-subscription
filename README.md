@@ -1,22 +1,24 @@
 # proxy-subscription
 
 Aggregates **public** proxy node subscriptions from multiple upstream
-projects into stable GitHub-hosted subscription files. The maintainer
-machine fetches, parses, deduplicates, and republishes; GitHub only
-hosts the files (no GitHub Actions).
+projects, **tests them for real in GitHub Actions** (general HTTPS,
+YouTube, GPT, download speed), ranks them by speed, and publishes
+stable GitHub-hosted subscription files every 6 hours.
 
-> ⚠️ **Not individually tested.** Nodes are aggregated from upstream
-> sources (which do their own filtering) and are **not** re-tested from
-> the maintainer machine. Many will be dead or slow — use the Clash
-> `AUTO` url-test group so your client measures and picks a working
-> node. Public proxies are operated by unknown third parties and may
-> log or inspect traffic: **never** use them for banking, account
+> ⚠️ **Tested from GitHub runners, not from your network.** GitHub
+> Actions runners are mostly in the US/EU, so a node that is fast and
+> reachable there may be slow or blocked on your local network (and
+> vice versa). Node names carry the measured speed and `YT✓/GPT✓`
+> flags; the Clash `AUTO` url-test group still lets your client pick
+> locally. Public proxies are operated by unknown third parties and
+> may log or inspect traffic: **never** use them for banking, account
 > logins, or anything sensitive. This project does not operate any
 > proxy server and makes no availability guarantee.
 >
-> 安全提示：节点由上游公共订阅聚合，未在本机逐个实测，请用客户端
-> url-test 自行测速选节点。公共节点运营者未知，可能记录流量，
-> 切勿用于银行、登录等敏感用途。
+> 安全提示：节点由上游公共订阅聚合，在 GitHub Actions（多为欧美
+> 机房）实测 YouTube/GPT 连通性并测速排名，与你本地网络结果可能
+> 不同，请结合客户端 url-test 选节点。公共节点运营者未知，可能
+> 记录流量，切勿用于银行、登录等敏感用途。
 
 ## Subscribe
 
@@ -28,17 +30,26 @@ hosts the files (no GitHub Actions).
 | Status report | `https://raw.githubusercontent.com/lumia-1270/proxy-subscription/main/dist/status.json` |
 
 The Clash profile contains `AUTO` (url-test), `FALLBACK`, `SELECT`, and
-per-region groups. Up to 300 nodes are published, selected round-robin
-across sources (Japan-labelled first within each source) for diversity.
-If a run finds nothing to publish, the last-known-good files are kept.
+per-region groups. Up to 400 candidates (round-robin across sources,
+Japan-labelled included) are tested; up to 300 are published, ranked
+tier-first (pass general+YouTube+GPT > general+YouTube > general),
+then by measured speed. Names look like
+`01 | JP | 45.2Mbps | YT✓ GPT✓ | vless`. `status.json` records stage
+pass counts and per-node metrics. If a run finds nothing that passes,
+the last-known-good files are kept and nothing is committed.
 
 ## How it works
 
 ```
 9 upstream feeds → parse/normalize → structural security filter
-(literal IP/hostname patterns only; never connects to node servers)
-→ dedupe → select ≤300 → generate dist/ → push to GitHub
+→ dedupe → select ≤400 candidates
+→ GitHub Actions + sing-box: general HTTPS probe → YouTube/GPT checks
+→ speed test → rank by tier, then Mbps → publish ≤300 to dist/
 ```
+
+The workflow (`.github/workflows/update.yml`) runs every 6 hours and
+on code changes; bot commits only touch `dist/` with `[skip ci]`, so
+publishing never retriggers it.
 
 Upstream data is treated as untrusted: size limits, timeouts, no
 upstream code execution. See [SOURCES.md](SOURCES.md) for attribution.
@@ -47,14 +58,15 @@ upstream code execution. See [SOURCES.md](SOURCES.md) for attribution.
 
 ```bash
 pip install pyyaml
-python3 main.py                    # fetch + aggregate + generate dist/
-python3 main.py --limit 300
-bash scripts/publish.sh            # commit + push dist/ via SSH
-# or: python3 main.py --publish    # pipeline + publish in one command
+python3 main.py                    # fetch + aggregate only, no testing
+python3 main.py --limit 400 --test # + sing-box probing (needs sing-box
+                                   #   binary in PATH or $SING_BOX; this
+                                   #   is what Actions runs)
 python3 -m pytest tests/ -q
 ```
 
-Scheduled locally every 6 hours by the maintainer.
+Normal updates happen in GitHub Actions every 6 hours; no local
+schedule is needed.
 
 ## License
 

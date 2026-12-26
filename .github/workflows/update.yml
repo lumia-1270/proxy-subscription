@@ -1,0 +1,69 @@
+name: update-subscription
+
+# Fetch upstream feeds, test nodes for real (general HTTPS, YouTube,
+# GPT, speed) on the GitHub runner, rank by speed, publish dist/.
+# Bot commits only touch dist/ and carry [skip ci], and the push
+# trigger below only watches code paths, so publishing never
+# retriggers this workflow.
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "main.py"
+      - "config/**"
+      - ".github/workflows/update.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-subscription
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SING_BOX_VERSION: "1.14.11"
+      SING_BOX_SHA256: "4ee312005becc6cdb9315508f42238d2908eac62cde895d2000aa278ec7feeec"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python deps
+        run: pip install pyyaml
+
+      - name: Download pinned sing-box
+        run: |
+          set -euo pipefail
+          url="https://github.com/SagerNet/sing-box/releases/download/v${SING_BOX_VERSION}/sing-box-${SING_BOX_VERSION}-linux-amd64.tar.gz"
+          curl -fsSL -o /tmp/sing-box.tar.gz "$url"
+          echo "${SING_BOX_SHA256}  /tmp/sing-box.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/sing-box.tar.gz -C /tmp
+          echo "SING_BOX=/tmp/sing-box-${SING_BOX_VERSION}-linux-amd64/sing-box" >> "$GITHUB_ENV"
+          "/tmp/sing-box-${SING_BOX_VERSION}-linux-amd64/sing-box" version
+
+      - name: Fetch, test, rank, generate
+        run: python3 main.py --limit 400 --test
+
+      - name: Commit dist if changed
+        run: |
+          set -euo pipefail
+          git config user.name "lumia-1270"
+          git config user.email "lumia-1270@proton.me"
+          git add dist/
+          if git diff --cached --quiet; then
+            echo "no dist changes"
+            exit 0
+          fi
+          git commit -m "chore: update tested subscription $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          git push
