@@ -11,10 +11,31 @@ mode: rule
 log-level: info
 ipv6: true
 proxies:
-- name: 89 | JP | 22.9Mbps | YT✓ GPT✓ | vless
+- name: 82 | JP | 23.2Mbps | YT✓ GPT✓ | ss
+  type: ss
+  server: jp.sth-outline.giize.com
+  port: 1081
+  udp: true
+  cipher: chacha20-ietf-poly1305
+  password: zfIzZ8ra2qDXGu9LthR1uA
+- name: 83 | JP | 23.1Mbps | YT✓ GPT✓ | ss
+  type: ss
+  server: 47.91.2.13
+  port: 5555
+  udp: true
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 84 | JP | 23.0Mbps | YT✓ GPT✓ | ss
+  type: ss
+  server: 8.216.4.158
+  port: 5555
+  udp: true
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 85 | JP | 22.9Mbps | YT✓ GPT✓ | vless
   type: vless
   server: 35.213.73.162
-  port: 443
+  port: 8443
   udp: true
   uuid: 42fef488-b331-4982-9ac3-5fd7c99488e4
   tls: true
@@ -24,16 +45,27 @@ proxies:
   reality-opts:
     public-key: 6UNSN4hLXOl_meGB4VbOLvV8MdrJex-UqTrfQ2iT2xY
     short-id: a93c74ba2bd41e5f
-- name: 90 | JP | 22.6Mbps | YT✓ GPT✓ | vmess
-  type: vmess
-  server: 116.206.92.180
+- name: 87 | JP | 22.7Mbps | YT✓ GPT✓ | ss
+  type: ss
+  server: 8.209.198.176
+  port: 5555
+  udp: true
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 89 | JP | 21.9Mbps | YT✓ GPT✓ | vless
+  type: vless
+  server: 129.203.128.199
   port: 443
   udp: true
-  uuid: a7e26545-0fb8-4d50-94bc-3740d57a33e8
-  alterId: 0
-  cipher: auto
-  tls: false
-- name: 91 | JP | 21.5Mbps | YT✓ GPT✓ | vless
+  uuid: acafe29e-348d-479a-a9d5-9d711ea48f9a
+  tls: true
+  servername: www.apple.com
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: ubIoRuyMBOwajmaR58Qid6n3OsSb_kgKhtucGHDfESM
+    short-id: 36e01cd1ef834218
+- name: 90 | JP | 21.8Mbps | YT✓ GPT✓ | vless
   type: vless
   server: 158.101.151.157
   port: 443
@@ -46,17 +78,20 @@ proxies:
   reality-opts:
     public-key: 99eQkMBHqOEKororOWKFlmH8M0o9VaVpV9w1vQIxhz8
     short-id: 684c7531e599dec0
-- name: 92 | JP | 21.5Mbps | YT✓ GPT✓ | vless
+- name: 91 | JP | 21.8Mbps | YT✓ GPT✓ | vless
   type: vless
-  server: 140.245.91.236
-  port: 52923
+  server: 35.213.73.162
+  port: 443
   udp: true
-  uuid: f6c628d0-209d-48cd-bf99-627e96138b8e
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
-- name: 93 | JP | 21.3Mbps | YT✓ GPT✓ | vless
+  uuid: 42fef488-b331-4982-9ac3-5fd7c99488e4
+  tls: true
+  servername: www.microsoft.com
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: 6UNSN4hLXOl_meGB4VbOLvV8MdrJex-UqTrfQ2iT2xY
+    short-id: a93c74ba2bd41e5f
+- name: 92 | JP | 21.4Mbps | YT✓ GPT✓ | vless
   type: vless
   server: 38.207.136.179
   port: 443
@@ -69,7 +104,30 @@ proxies:
   reality-opts:
     public-key: qU5Hj4zl68gH-PoXoM8mFW0Ow0HT0xbxsbwgk5aQ0Co
     short-id: e60808a5876b245d
-- name: 94 | JP | 21.0Mbps | YT✓ GPT✓ | vless
+- name: 93 | JP | 21.4Mbps | YT✓ GPT✓ | vless
+  type: vless
+  server: 38.207.136.179
+  port: 443
+  udp: true
+  uuid: aadf7985-9cc4-456b-b8ec-7cdd7d5f11a6
+  tls: true
+  servername: www.apple.com
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: qU5Hj4zl68gH-PoXoM8mFW0Ow0HT0xbxsbwgk5aQ0Co
+    short-id: e60808a5876b245d
+- name: 94 | JP | 21.4Mbps | YT✓ GPT✓ | vless
+  type: vless
+  server: 140.245.91.236
+  port: 52923
+  udp: true
+  uuid: f6c628d0-209d-48cd-bf99-627e96138b8e
+  tls: false
+  network: ws
+  ws-opts:
+    path: /
+- name: 95 | JP | 21.2Mbps | YT✓ GPT✓ | vless
   type: vless
   server: 132.145.119.56
   port: 21467
@@ -83,16 +141,25 @@ proxies:
     path: /
     headers:
       Host: 132.145.119.56
-- name: 95 | JP | 21.0Mbps | YT✓ GPT✓ | ss
+- name: 96 | JP | 21.1Mbps | YT✓ GPT✓ | ss
   type: ss
   server: 163.8.44.18
   port: 19999
   udp: true
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 96 | JP | 20.4Mbps | YT✓ GPT✓ | vmess
+- name: 97 | JP | 20.7Mbps | YT✓ GPT✓ | vmess
   type: vmess
-  server: 163.8.44.17
+  server: 116.206.92.180
+  port: 443
+  udp: true
+  uuid: a7e26545-0fb8-4d50-94bc-3740d57a33e8
+  alterId: 0
+  cipher: auto
+  tls: false
+- name: 99 | JP | 20.5Mbps | YT✓ GPT✓ | vmess
+  type: vmess
+  server: 163.8.44.8
   port: 1270
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -100,7 +167,7 @@ proxies:
   cipher: auto
   tls: true
   servername: xmfhlpy.com
-- name: 97 | JP | 20.2Mbps | YT✓ GPT✓ | vless
+- name: 100 | JP | 20.4Mbps | YT✓ GPT✓ | vless
   type: vless
   server: 31.76.91.98
   port: 443
@@ -113,7 +180,89 @@ proxies:
   reality-opts:
     public-key: ejx56dFtS4LK_Th6HSLFFdm7v7zqRpv8KfjrWAw4Sjg
     short-id: bd6f67b6b2152b45
-- name: 99 | JP | 19.9Mbps | YT✓ GPT✓ | vless
+- name: 101 | JP | 20.4Mbps | YT✓ GPT✓ | vless
+  type: vless
+  server: 129.225.216.246
+  port: 2053
+  udp: true
+  uuid: bbeb1d86-f4a6-46c3-adcb-e67290d95ad7
+  tls: true
+  servername: www.cloudflare.com
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: zRYILDpfkddIbXYu10kE3d-NouoDNvQR_Rq9UPx-lyM
+    short-id: 4cec9735d61bb53e
+- name: 102 | JP | 20.1Mbps | YT✓ GPT✓ | vless
+  type: vless
+  server: node2.565651.xyz
+  port: 443
+  udp: true
+  uuid: bf6f8771-654f-4072-a1c9-dadb3b36da56
+  tls: true
+  servername: www.cloudflare.com
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: FE18081Cm-WUzpu6JyGpmlJqHEZpDmeWCAcisuRKtX4
+    short-id: e295fe30ac8e9c41
+- name: 105 | JP | 19.4Mbps | YT✓ GPT✓ | vmess
+  type: vmess
+  server: 163.8.44.17
+  port: 1270
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+- name: 106 | JP | 19.4Mbps | YT✓ GPT✓ | vmess
+  type: vmess
+  server: 163.8.44.17
+  port: 1270
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+- name: 107 | JP | 19.3Mbps | YT✓ GPT✓ | vmess
+  type: vmess
+  server: 163.8.44.8
+  port: 1270
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+- name: 108 | JP | 19.1Mbps | YT✓ GPT✓ | vless
+  type: vless
+  server: 96.62.214.20
+  port: 443
+  udp: true
+  uuid: de992a29-f171-457c-9ef3-ee6c74c55097
+  tls: true
+  servername: www.ubuntu.com
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: D2W-BzoDiBX29dF2xRIVPxke9RfMG2JH5RA1Q99MpiA
+    short-id: 4c9c63a5f4c30175
+- name: 109 | JP | 19.0Mbps | YT✓ GPT✓ | vless
+  type: vless
+  server: 96.62.214.20
+  port: 443
+  udp: true
+  uuid: de992a29-f171-457c-9ef3-ee6c74c55097
+  tls: true
+  servername: www.ubuntu.com
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: D2W-BzoDiBX29dF2xRIVPxke9RfMG2JH5RA1Q99MpiA
+    short-id: 4c9c63a5f4c30175
+- name: 110 | JP | 18.9Mbps | YT✓ GPT✓ | vless
   type: vless
   server: 139.162.91.247
   port: 443
@@ -130,176 +279,222 @@ proxies:
     path: /ws
     headers:
       Host: itunes.apple.com
-- name: 102 | JP | 19.6Mbps | YT✓ GPT✓ | vmess
-  type: vmess
-  server: 163.8.44.8
-  port: 1270
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-- name: 103 | JP | 19.3Mbps | YT✓ GPT✓ | vmess
-  type: vmess
-  server: 163.8.44.17
-  port: 1270
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-- name: 105 | JP | 18.5Mbps | YT✓ GPT✓ | vless
+- name: 111 | JP | 18.9Mbps | YT✓ GPT✓ | vless
   type: vless
-  server: 96.62.214.20
-  port: 443
+  server: 154.31.112.237
+  port: 26418
   udp: true
-  uuid: de992a29-f171-457c-9ef3-ee6c74c55097
+  uuid: 1e61d1c5-383d-406f-9230-1edd3e9449c5
   tls: true
-  servername: www.ubuntu.com
-  flow: xtls-rprx-vision
+  servername: d-l28t5-65-b.pbe40wmcujaw726h7cpqernzmawz4stwtrnqve0n1s5reht.workers.dev
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristifp=chrome
+    headers:
+      Host: d-l28t5-65-b.pbe40wmcujaw726h7cpqernzmawz4stwtrnqve0n1s5reht.workers.dev
+- name: 114 | JP | 18.6Mbps | YT✓ GPT✓ | vless
+  type: vless
+  server: 154.31.112.237
+  port: 26418
+  udp: true
+  uuid: d2535b77-609e-4482-a163-17b915d17150
+  tls: true
+  servername: ruu2rx-oycdrnsrzc.9uokolpk04vmg2ecqb8oys7.workers.dev
   client-fingerprint: chrome
-  reality-opts:
-    public-key: D2W-BzoDiBX29dF2xRIVPxke9RfMG2JH5RA1Q99MpiA
-    short-id: 4c9c63a5f4c30175
-- name: 122 | JP | 3.5Mbps | YT✓ GPT✓ | hysteria2
-  type: hysteria2
-  server: 8.211.175.236
-  port: 8443
-  udp: true
-  password: u63SxILNwtrQZ7Y1ZrFaZfsA
-  sni: off%2cjp%2cjp
-  skip-cert-verify: true
-- name: 124 | JP | 1.8Mbps | YT✓ GPT✓ | vless
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristifp=chrome
+    headers:
+      Host: ruu2rx-oycdrnsrzc.9uokolpk04vmg2ecqb8oys7.workers.dev
+- name: 115 | JP | 18.6Mbps | YT✓ GPT✓ | vless
   type: vless
-  server: 38.174.216.225
-  port: 443
+  server: 154.31.112.237
+  port: 26418
   udp: true
-  uuid: 93c16a77-d75a-4987-bacc-24970f5c77d2
+  uuid: 83014e72-2c02-4885-bf36-d3cae810135b
   tls: true
-  servername: www.microsoft.com
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: IRJYkieZA_FjjWfDCiDltkn7owydZAc4pDzAl47ZXBs
-    short-id: e55ea1f5
-- name: 131 | JP | 0.7Mbps | YT✓ GPT✓ | vless
-  type: vless
-  server: 38.174.216.225
-  port: 443
-  udp: true
-  uuid: 93c16a77-d75a-4987-bacc-24970f5c77d2
-  tls: true
-  servername: www.microsoft.com
-  flow: xtls-rprx-vision
+  servername: sxyyvihkektlx4rjxsdj.pkc73phpweu4rbxbatm444.workers.dev
   client-fingerprint: chrome
-  reality-opts:
-    public-key: IRJYkieZA_FjjWfDCiDltkn7owydZAc4pDzAl47ZXBs
-    short-id: e55ea1f5
-- name: 134 | JP | 0.5Mbps | YT✓ GPT✓ | vless
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristi
+    headers:
+      Host: sxyyvihkektlx4rjxsdj.pkc73phpweu4rbxbatm444.workers.dev
+- name: 117 | JP | 16.7Mbps | YT✓ GPT✓ | vless
   type: vless
-  server: 45.192.207.238
-  port: 443
+  server: 107.191.53.86
+  port: 4798
   udp: true
-  uuid: c959f936-9291-408d-b3ae-7760044ab902
+  uuid: 0d4b9895-d763-4ceb-90d0-9f32fde48f93
   tls: true
-  servername: www.cloudflare.com
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: 5HxrodlLRYamo1kScufXj30uXe-MH_mxRYblWxxp2AA
-    short-id: dbd6ddd1a25499d4
-- name: 208 | JP | 0.1Mbps | YT✓ GPT✓ | hysteria2
-  type: hysteria2
-  server: 129.225.181.46
-  port: 8443
-  udp: true
-  password: oracle_hy2_pass_2026
-  sni: bing.com,jp
-  skip-cert-verify: false
-- name: 209 | JP | 0.1Mbps | YT✓ GPT✓ | hysteria2
-  type: hysteria2
-  server: 8.211.175.236
-  port: 8443
-  udp: true
-  password: u63SxILNwtrQZ7Y1ZrFaZfsA
-  sni: off%2cjp
-  skip-cert-verify: true
-- name: 212 | JP | 0.1Mbps | YT✓ GPT✓ | hysteria2
-  type: hysteria2
-  server: 8.211.175.236
-  port: 8443
-  udp: true
-  password: u63SxILNwtrQZ7Y1ZrFaZfsA
-  sni: bing.com,jp,jp
-  skip-cert-verify: false
-- name: 221 | JP | 0.1Mbps | YT✓ GPT✓ | ss
-  type: ss
-  server: jp.sth-outline.giize.com
-  port: 1081
-  udp: true
-  cipher: chacha20-ietf-poly1305
-  password: zfIzZ8ra2qDXGu9LthR1uA
-- name: 234 | JP | 0.1Mbps | YT✓ GPT✓ | vless
+  servername: bapj1qapjk4.0sds0li1bwcz0i76it0gjxv1.workers.dev
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristifp=chrome
+    headers:
+      Host: bapj1qapjk4.0sds0li1bwcz0i76it0gjxv1.workers.dev
+- name: 118 | JP | 16.5Mbps | YT✓ GPT✓ | vless
   type: vless
-  server: 103.137.215.121
-  port: 443
+  server: 107.191.53.86
+  port: 4798
   udp: true
-  uuid: 7d68db13-75fc-4b2f-a2c6-e4923dc3d308
+  uuid: 2b7eed58-3e9a-44ea-adda-acf914fb57ed
   tls: true
-  servername: www.apple.com
-  flow: xtls-rprx-vision
-  client-fingerprint: safari
-  reality-opts:
-    public-key: Nc7wIydanjj4LtDZvMI6UKR5Tbt1Tl2RmCTPFVbR3EA
-    short-id: 9de0781494911ff3
-- name: 235 | JP | 0.1Mbps | YT✓ GPT✓ | vmess
-  type: vmess
-  server: 82.47.148.24
-  port: 11371
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  servername: xmfhlpy.com
-- name: 236 | JP | 0.1Mbps | YT✓ GPT✓ | vless
+  servername: 5iv93opy8jus9z.bjo5si35c9i9ud4242fado49188obkoiermjuxj7zgxu.workers.dev
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristifp=chrome
+    headers:
+      Host: 5iv93opy8jus9z.bjo5si35c9i9ud4242fado49188obkoiermjuxj7zgxu.workers.dev
+- name: 122 | JP | 15.7Mbps | YT✓ GPT✓ | vless
   type: vless
-  server: 103.137.215.121
-  port: 443
+  server: 107.191.53.86
+  port: 4798
   udp: true
-  uuid: 7d68db13-75fc-4b2f-a2c6-e4923dc3d308
+  uuid: 1fa79462-3a93-43f6-86b5-82c1536203df
   tls: true
-  servername: www.apple.com
-  flow: xtls-rprx-vision
+  servername: 3t1yvbyla-rj740g.28m7r63dttya6gazmhoo.workers.dev
   client-fingerprint: chrome
-  reality-opts:
-    public-key: Nc7wIydanjj4LtDZvMI6UKR5Tbt1Tl2RmCTPFVbR3EA
-    short-id: 9de0781494911ff3
-- name: 237 | JP | 0.1Mbps | YT✓ GPT✓ | vless
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristifp=chrome
+    headers:
+      Host: 3t1yvbyla-rj740g.28m7r63dttya6gazmhoo.workers.dev
+- name: 123 | JP | 15.7Mbps | YT✓ GPT✓ | vless
   type: vless
-  server: 103.137.215.121
-  port: 443
+  server: 154.31.112.237
+  port: 26418
   udp: true
-  uuid: 7d68db13-75fc-4b2f-a2c6-e4923dc3d308
+  uuid: 22947ea0-b253-4f94-9d55-886472c31b20
   tls: true
-  servername: www.apple.com
-  flow: xtls-rprx-vision
+  servername: wkytah9k8oggj60.qzfi0skkopy875xhtc0l9pwds.workers.dev
   client-fingerprint: chrome
-  reality-opts:
-    public-key: Nc7wIydanjj4LtDZvMI6UKR5Tbt1Tl2RmCTPFVbR3EA
-    short-id: 9de0781494911ff3
-- name: 241 | JP | 0.1Mbps | YT✓ GPT✓ | vmess
-  type: vmess
-  server: 82.47.148.35
-  port: 1270
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristi
+    headers:
+      Host: wkytah9k8oggj60.qzfi0skkopy875xhtc0l9pwds.workers.dev
+- name: 124 | JP | 15.7Mbps | YT✓ GPT✓ | vless
+  type: vless
+  server: 154.31.112.237
+  port: 26418
   udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
+  uuid: d9ccfc03-5cc9-4393-86c5-59e0ae681cf0
   tls: true
-  servername: xmfhlpy.com
-- name: 243 | JP | 0.1Mbps | YT✓ GPT✓ | vless
+  servername: 2-gys60wmzb6bqzd.qpsjn114hh3vlph9z60sesz0agjawpwroneg.workers.dev
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristifp=chrome
+    headers:
+      Host: 2-gys60wmzb6bqzd.qpsjn114hh3vlph9z60sesz0agjawpwroneg.workers.dev
+- name: 125 | JP | 15.5Mbps | YT✓ GPT✓ | vless
+  type: vless
+  server: 107.191.53.86
+  port: 4798
+  udp: true
+  uuid: 51dfdf6f-4e83-4502-8cfb-29f4ae60f191
+  tls: true
+  servername: d-l28t5-65-b.pbe40wmcujaw726h7cpqernzmawz4stwtrnqve0n1s5reht.workers.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristifp=chrome
+    headers:
+      Host: d-l28t5-65-b.pbe40wmcujaw726h7cpqernzmawz4stwtrnqve0n1s5reht.workers.dev
+- name: 127 | JP | 14.9Mbps | YT✓ GPT✓ | vless
+  type: vless
+  server: 203.137.165.164
+  port: 57554
+  udp: true
+  uuid: e5b2a063-a114-4bd0-802d-b2da1fe1d1da
+  tls: true
+  servername: 9-7u3b6e.wzkija0v0du4yhk6jfyfafml3nh22kne.workers.dev
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristifp=chrome
+    headers:
+      Host: 9-7u3b6e.wzkija0v0du4yhk6jfyfafml3nh22kne.workers.dev
+- name: 130 | JP | 14.3Mbps | YT✓ GPT✓ | vless
+  type: vless
+  server: 154.31.112.237
+  port: 26418
+  udp: true
+  uuid: 6e2d24ab-a0c7-4913-88f3-34d4ef83adc2
+  tls: true
+  servername: bapj1qapjk4.0sds0li1bwcz0i76it0gjxv1.workers.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristi
+    headers:
+      Host: bapj1qapjk4.0sds0li1bwcz0i76it0gjxv1.workers.dev
+- name: 132 | JP | 13.2Mbps | YT✓ GPT✓ | vless
+  type: vless
+  server: 172.105.241.119
+  port: 1916
+  udp: true
+  uuid: 8866f01d-a8cc-47d4-b066-434f917a1f1c
+  tls: true
+  servername: 3t1yvbyla-rj740g.28m7r63dttya6gazmhoo.workers.dev
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristifp=chrome
+    headers:
+      Host: 3t1yvbyla-rj740g.28m7r63dttya6gazmhoo.workers.dev
+- name: 133 | JP | 13.0Mbps | YT✓ GPT✓ | vless
+  type: vless
+  server: 172.105.241.119
+  port: 1916
+  udp: true
+  uuid: e121912d-2931-4326-a7f8-2c1db8376b18
+  tls: true
+  servername: kqjifhg9rw.tradsc8p9xp7wxyqmc1wy0ah.workers.dev
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristi
+    headers:
+      Host: kqjifhg9rw.tradsc8p9xp7wxyqmc1wy0ah.workers.dev
+- name: 134 | JP | 12.5Mbps | YT✓ GPT✓ | vless
+  type: vless
+  server: 203.137.165.164
+  port: 57554
+  udp: true
+  uuid: 72a672a7-ad57-4083-a79a-66a856cecd12
+  tls: true
+  servername: 5iv93opy8jus9z.bjo5si35c9i9ud4242fado49188obkoiermjuxj7zgxu.workers.dev
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristi
+    headers:
+      Host: 5iv93opy8jus9z.bjo5si35c9i9ud4242fado49188obkoiermjuxj7zgxu.workers.dev
+- name: 138 | JP | 12.0Mbps | YT✓ GPT✓ | vless
+  type: vless
+  server: 172.105.241.119
+  port: 1916
+  udp: true
+  uuid: aa4bd34c-b94d-48f1-a7f0-e127e89ca7cb
+  tls: true
+  servername: bapj1qapjk4.0sds0li1bwcz0i76it0gjxv1.workers.dev
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristi
+    headers:
+      Host: bapj1qapjk4.0sds0li1bwcz0i76it0gjxv1.workers.dev
+- name: 141 | JP | 9.8Mbps | YT✓ GPT✓ | vless
+  type: vless
+  server: 172.105.241.119
+  port: 1916
+  udp: true
+  uuid: bb5988f1-7e0a-4b6d-acdf-aac2a47d5dd4
+  tls: true
+  servername: d-l28t5-65-b.pbe40wmcujaw726h7cpqernzmawz4stwtrnqve0n1s5reht.workers.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristi
+    headers:
+      Host: d-l28t5-65-b.pbe40wmcujaw726h7cpqernzmawz4stwtrnqve0n1s5reht.workers.dev
+- name: 142 | JP | 4.5Mbps | YT✓ GPT✓ | vless
   type: vless
   server: 45.76.207.73
   port: 443
@@ -316,30 +511,254 @@ proxies:
     path: /ws
     headers:
       Host: itunes.apple.com
-- name: 249 | JP | 0.0Mbps | YT✓ GPT✓ | hysteria2
+- name: 143 | JP | 4.4Mbps | YT✓ GPT✓ | vless
+  type: vless
+  server: 103.137.215.121
+  port: 443
+  udp: true
+  uuid: 7d68db13-75fc-4b2f-a2c6-e4923dc3d308
+  tls: true
+  servername: www.apple.com
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: Nc7wIydanjj4LtDZvMI6UKR5Tbt1Tl2RmCTPFVbR3EA
+    short-id: 9de0781494911ff3
+- name: 144 | JP | 4.2Mbps | YT✓ GPT✓ | vless
+  type: vless
+  server: 103.137.215.121
+  port: 443
+  udp: true
+  uuid: 7d68db13-75fc-4b2f-a2c6-e4923dc3d308
+  tls: true
+  servername: www.apple.com
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: Nc7wIydanjj4LtDZvMI6UKR5Tbt1Tl2RmCTPFVbR3EA
+    short-id: 9de0781494911ff3
+- name: 145 | JP | 3.9Mbps | YT✓ GPT✓ | vless
+  type: vless
+  server: 38.174.216.225
+  port: 443
+  udp: true
+  uuid: 93c16a77-d75a-4987-bacc-24970f5c77d2
+  tls: true
+  servername: www.microsoft.com
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: IRJYkieZA_FjjWfDCiDltkn7owydZAc4pDzAl47ZXBs
+    short-id: e55ea1f5
+- name: 146 | JP | 3.9Mbps | YT✓ GPT✓ | vless
+  type: vless
+  server: 38.174.216.225
+  port: 443
+  udp: true
+  uuid: 93c16a77-d75a-4987-bacc-24970f5c77d2
+  tls: true
+  servername: www.microsoft.com
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: IRJYkieZA_FjjWfDCiDltkn7owydZAc4pDzAl47ZXBs
+    short-id: e55ea1f5
+- name: 150 | JP | 0.9Mbps | YT✓ GPT✓ | ss
+  type: ss
+  server: 8.216.8.176
+  port: 5555
+  udp: true
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 153 | JP | 0.7Mbps | YT✓ GPT✓ | ss
+  type: ss
+  server: 8.211.128.146
+  port: 5555
+  udp: true
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 155 | JP | 0.5Mbps | YT✓ GPT✓ | ss
+  type: ss
+  server: 8.216.17.86
+  port: 6666
+  udp: true
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 167 | JP | 0.3Mbps | YT✓ GPT✓ | vless
+  type: vless
+  server: 176.12.79.55
+  port: 443
+  udp: true
+  uuid: 991a2857-4944-42d7-b5da-cd62e102efee
+  tls: true
+  servername: kz2.s812331.shop
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: cCE65Z0VkOJlarZKjp-CnBB7p9G0KOGxV9u6dFex8As
+    short-id: a42edba9fd083572
+- name: 180 | JP | 0.2Mbps | YT✓ GPT✓ | ss
+  type: ss
+  server: 8.216.15.46
+  port: 5555
+  udp: true
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 182 | JP | 0.2Mbps | YT✓ GPT✓ | ss
+  type: ss
+  server: 8.216.4.146
+  port: 5555
+  udp: true
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 235 | JP | 0.1Mbps | YT✓ GPT✓ | ss
+  type: ss
+  server: 8.216.1.127
+  port: 5555
+  udp: true
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 242 | JP | 0.1Mbps | YT✓ GPT✓ | ss
+  type: ss
+  server: 8.211.174.191
+  port: 5555
+  udp: true
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 246 | JP | 0.1Mbps | YT✓ GPT✓ | vless
+  type: vless
+  server: 45.192.207.238
+  port: 443
+  udp: true
+  uuid: c959f936-9291-408d-b3ae-7760044ab902
+  tls: true
+  servername: www.cloudflare.com
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: 5HxrodlLRYamo1kScufXj30uXe-MH_mxRYblWxxp2AA
+    short-id: dbd6ddd1a25499d4
+- name: 261 | JP | 0.1Mbps | YT✓ GPT✓ | vless
+  type: vless
+  server: 103.137.215.121
+  port: 443
+  udp: true
+  uuid: 7d68db13-75fc-4b2f-a2c6-e4923dc3d308
+  tls: true
+  servername: www.apple.com
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: Nc7wIydanjj4LtDZvMI6UKR5Tbt1Tl2RmCTPFVbR3EA
+    short-id: 9de0781494911ff3
+- name: 262 | JP | 0.1Mbps | YT✓ GPT✓ | vmess
+  type: vmess
+  server: 82.47.148.24
+  port: 11371
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+- name: 267 | JP | 0.1Mbps | YT✓ GPT✓ | vmess
+  type: vmess
+  server: 82.47.148.6
+  port: 11371
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+- name: 268 | JP | 0.1Mbps | YT✓ GPT✓ | vmess
+  type: vmess
+  server: 82.47.148.35
+  port: 1270
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+- name: 269 | JP | 0.1Mbps | YT✓ GPT✓ | vmess
+  type: vmess
+  server: 82.47.148.17
+  port: 1270
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  servername: xmfhlpy.com
+- name: 275 | JP | 0.0Mbps | YT✓ GPT✓ | hysteria2
+  type: hysteria2
+  server: 129.225.181.46
+  port: 8443
+  udp: true
+  password: oracle_hy2_pass_2026
+  sni: off%252525252cjp
+  skip-cert-verify: false
+- name: 277 | JP | 0.0Mbps | YT✓ GPT✓ | vless
+  type: vless
+  server: 82.47.148.7
+  port: 52014
+  udp: true
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  servername: cloudflare.com
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+- name: 278 | JP | 0.0Mbps | YT✓ GPT✓ | hysteria2
   type: hysteria2
   server: 8.209.247.109
   port: 443
   udp: true
   password: usqmqUKJFIlCmvkCNSY64L3k
-  sni: 8.209.247.109"
-  skip-cert-verify: false
-- name: 252 | JP | 0.0Mbps | YT✓ GPT✓ | hysteria2
-  type: hysteria2
-  server: 8.211.175.236
-  port: 8443
-  udp: true
-  password: u63SxILNwtrQZ7Y1ZrFaZfsA
-  sni: 8.211.175.236,jp
+  sni: bing.com
   skip-cert-verify: true
-- name: 256 | JP | 0.0Mbps | YT✓ GPT✓ | ss
+- name: 279 | JP | 0.0Mbps | YT✓ GPT✓ | vless
+  type: vless
+  server: 194.147.173.117
+  port: 443
+  udp: true
+  uuid: fda89998-7e9a-4494-857a-cd0d00661b58
+  tls: true
+  servername: uk1.connectsuite.org
+  network: ws
+  ws-opts:
+    path: /cdn-cgi/ws
+- name: 280 | JP | 0.0Mbps | YT✓ GPT✓ | ss
   type: ss
-  server: 8.216.9.151
+  server: 8.216.6.223
   port: 5555
   udp: true
   cipher: aes-256-gcm
   password: '123456'
-- name: 259 | JP | untested-speed | YT✓ GPT✓ | vless
+- name: 283 | JP | untested-speed | YT✓ GPT✓ | ss
+  type: ss
+  server: 8.216.17.19
+  port: 5555
+  udp: true
+  cipher: aes-256-gcm
+  password: '123456'
+- name: 287 | JP | untested-speed | YT✓ GPT✓ | vless
+  type: vless
+  server: 107.191.53.86
+  port: 4798
+  udp: true
+  uuid: a70381e7-f6e2-4f69-a390-eb313dc8d037
+  tls: true
+  servername: ruu2rx-oycdrnsrzc.9uokolpk04vmg2ecqb8oys7.workers.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /@Marisa_kristi
+    headers:
+      Host: ruu2rx-oycdrnsrzc.9uokolpk04vmg2ecqb8oys7.workers.dev
+- name: 288 | JP | untested-speed | YT✓ GPT✓ | vless
   type: vless
   server: cst2423asjhdwgajas.0816bet.top
   port: 443
@@ -352,55 +771,77 @@ proxies:
   reality-opts:
     public-key: PSZE2TrEOaMG-k4h-Q7k3891yIn0FY8BOedBnscnPC8
     short-id: 0a8659461d
-- name: 272 | JP | untested-speed | YT✓ GPT✗ | vless
-  type: vless
-  server: node2.565651.xyz
-  port: 443
-  udp: true
-  uuid: bf6f8771-654f-4072-a1c9-dadb3b36da56
-  tls: true
-  servername: www.cloudflare.com
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: FE18081Cm-WUzpu6JyGpmlJqHEZpDmeWCAcisuRKtX4
-    short-id: e295fe30ac8e9c41
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies: &id001
-  - 89 | JP | 22.9Mbps | YT✓ GPT✓ | vless
-  - 90 | JP | 22.6Mbps | YT✓ GPT✓ | vmess
-  - 91 | JP | 21.5Mbps | YT✓ GPT✓ | vless
-  - 92 | JP | 21.5Mbps | YT✓ GPT✓ | vless
-  - 93 | JP | 21.3Mbps | YT✓ GPT✓ | vless
-  - 94 | JP | 21.0Mbps | YT✓ GPT✓ | vless
-  - 95 | JP | 21.0Mbps | YT✓ GPT✓ | ss
-  - 96 | JP | 20.4Mbps | YT✓ GPT✓ | vmess
-  - 97 | JP | 20.2Mbps | YT✓ GPT✓ | vless
-  - 99 | JP | 19.9Mbps | YT✓ GPT✓ | vless
-  - 102 | JP | 19.6Mbps | YT✓ GPT✓ | vmess
-  - 103 | JP | 19.3Mbps | YT✓ GPT✓ | vmess
-  - 105 | JP | 18.5Mbps | YT✓ GPT✓ | vless
-  - 122 | JP | 3.5Mbps | YT✓ GPT✓ | hysteria2
-  - 124 | JP | 1.8Mbps | YT✓ GPT✓ | vless
-  - 131 | JP | 0.7Mbps | YT✓ GPT✓ | vless
-  - 134 | JP | 0.5Mbps | YT✓ GPT✓ | vless
-  - 208 | JP | 0.1Mbps | YT✓ GPT✓ | hysteria2
-  - 209 | JP | 0.1Mbps | YT✓ GPT✓ | hysteria2
-  - 212 | JP | 0.1Mbps | YT✓ GPT✓ | hysteria2
-  - 221 | JP | 0.1Mbps | YT✓ GPT✓ | ss
-  - 234 | JP | 0.1Mbps | YT✓ GPT✓ | vless
-  - 235 | JP | 0.1Mbps | YT✓ GPT✓ | vmess
-  - 236 | JP | 0.1Mbps | YT✓ GPT✓ | vless
-  - 237 | JP | 0.1Mbps | YT✓ GPT✓ | vless
-  - 241 | JP | 0.1Mbps | YT✓ GPT✓ | vmess
-  - 243 | JP | 0.1Mbps | YT✓ GPT✓ | vless
-  - 249 | JP | 0.0Mbps | YT✓ GPT✓ | hysteria2
-  - 252 | JP | 0.0Mbps | YT✓ GPT✓ | hysteria2
-  - 256 | JP | 0.0Mbps | YT✓ GPT✓ | ss
-  - 259 | JP | untested-speed | YT✓ GPT✓ | vless
-  - 272 | JP | untested-speed | YT✓ GPT✗ | vless
+  - 82 | JP | 23.2Mbps | YT✓ GPT✓ | ss
+  - 83 | JP | 23.1Mbps | YT✓ GPT✓ | ss
+  - 84 | JP | 23.0Mbps | YT✓ GPT✓ | ss
+  - 85 | JP | 22.9Mbps | YT✓ GPT✓ | vless
+  - 87 | JP | 22.7Mbps | YT✓ GPT✓ | ss
+  - 89 | JP | 21.9Mbps | YT✓ GPT✓ | vless
+  - 90 | JP | 21.8Mbps | YT✓ GPT✓ | vless
+  - 91 | JP | 21.8Mbps | YT✓ GPT✓ | vless
+  - 92 | JP | 21.4Mbps | YT✓ GPT✓ | vless
+  - 93 | JP | 21.4Mbps | YT✓ GPT✓ | vless
+  - 94 | JP | 21.4Mbps | YT✓ GPT✓ | vless
+  - 95 | JP | 21.2Mbps | YT✓ GPT✓ | vless
+  - 96 | JP | 21.1Mbps | YT✓ GPT✓ | ss
+  - 97 | JP | 20.7Mbps | YT✓ GPT✓ | vmess
+  - 99 | JP | 20.5Mbps | YT✓ GPT✓ | vmess
+  - 100 | JP | 20.4Mbps | YT✓ GPT✓ | vless
+  - 101 | JP | 20.4Mbps | YT✓ GPT✓ | vless
+  - 102 | JP | 20.1Mbps | YT✓ GPT✓ | vless
+  - 105 | JP | 19.4Mbps | YT✓ GPT✓ | vmess
+  - 106 | JP | 19.4Mbps | YT✓ GPT✓ | vmess
+  - 107 | JP | 19.3Mbps | YT✓ GPT✓ | vmess
+  - 108 | JP | 19.1Mbps | YT✓ GPT✓ | vless
+  - 109 | JP | 19.0Mbps | YT✓ GPT✓ | vless
+  - 110 | JP | 18.9Mbps | YT✓ GPT✓ | vless
+  - 111 | JP | 18.9Mbps | YT✓ GPT✓ | vless
+  - 114 | JP | 18.6Mbps | YT✓ GPT✓ | vless
+  - 115 | JP | 18.6Mbps | YT✓ GPT✓ | vless
+  - 117 | JP | 16.7Mbps | YT✓ GPT✓ | vless
+  - 118 | JP | 16.5Mbps | YT✓ GPT✓ | vless
+  - 122 | JP | 15.7Mbps | YT✓ GPT✓ | vless
+  - 123 | JP | 15.7Mbps | YT✓ GPT✓ | vless
+  - 124 | JP | 15.7Mbps | YT✓ GPT✓ | vless
+  - 125 | JP | 15.5Mbps | YT✓ GPT✓ | vless
+  - 127 | JP | 14.9Mbps | YT✓ GPT✓ | vless
+  - 130 | JP | 14.3Mbps | YT✓ GPT✓ | vless
+  - 132 | JP | 13.2Mbps | YT✓ GPT✓ | vless
+  - 133 | JP | 13.0Mbps | YT✓ GPT✓ | vless
+  - 134 | JP | 12.5Mbps | YT✓ GPT✓ | vless
+  - 138 | JP | 12.0Mbps | YT✓ GPT✓ | vless
+  - 141 | JP | 9.8Mbps | YT✓ GPT✓ | vless
+  - 142 | JP | 4.5Mbps | YT✓ GPT✓ | vless
+  - 143 | JP | 4.4Mbps | YT✓ GPT✓ | vless
+  - 144 | JP | 4.2Mbps | YT✓ GPT✓ | vless
+  - 145 | JP | 3.9Mbps | YT✓ GPT✓ | vless
+  - 146 | JP | 3.9Mbps | YT✓ GPT✓ | vless
+  - 150 | JP | 0.9Mbps | YT✓ GPT✓ | ss
+  - 153 | JP | 0.7Mbps | YT✓ GPT✓ | ss
+  - 155 | JP | 0.5Mbps | YT✓ GPT✓ | ss
+  - 167 | JP | 0.3Mbps | YT✓ GPT✓ | vless
+  - 180 | JP | 0.2Mbps | YT✓ GPT✓ | ss
+  - 182 | JP | 0.2Mbps | YT✓ GPT✓ | ss
+  - 235 | JP | 0.1Mbps | YT✓ GPT✓ | ss
+  - 242 | JP | 0.1Mbps | YT✓ GPT✓ | ss
+  - 246 | JP | 0.1Mbps | YT✓ GPT✓ | vless
+  - 261 | JP | 0.1Mbps | YT✓ GPT✓ | vless
+  - 262 | JP | 0.1Mbps | YT✓ GPT✓ | vmess
+  - 267 | JP | 0.1Mbps | YT✓ GPT✓ | vmess
+  - 268 | JP | 0.1Mbps | YT✓ GPT✓ | vmess
+  - 269 | JP | 0.1Mbps | YT✓ GPT✓ | vmess
+  - 275 | JP | 0.0Mbps | YT✓ GPT✓ | hysteria2
+  - 277 | JP | 0.0Mbps | YT✓ GPT✓ | vless
+  - 278 | JP | 0.0Mbps | YT✓ GPT✓ | hysteria2
+  - 279 | JP | 0.0Mbps | YT✓ GPT✓ | vless
+  - 280 | JP | 0.0Mbps | YT✓ GPT✓ | ss
+  - 283 | JP | untested-speed | YT✓ GPT✓ | ss
+  - 287 | JP | untested-speed | YT✓ GPT✓ | vless
+  - 288 | JP | untested-speed | YT✓ GPT✓ | vless
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
@@ -414,73 +855,143 @@ proxy-groups:
   proxies:
   - AUTO
   - FALLBACK
-  - 89 | JP | 22.9Mbps | YT✓ GPT✓ | vless
-  - 90 | JP | 22.6Mbps | YT✓ GPT✓ | vmess
-  - 91 | JP | 21.5Mbps | YT✓ GPT✓ | vless
-  - 92 | JP | 21.5Mbps | YT✓ GPT✓ | vless
-  - 93 | JP | 21.3Mbps | YT✓ GPT✓ | vless
-  - 94 | JP | 21.0Mbps | YT✓ GPT✓ | vless
-  - 95 | JP | 21.0Mbps | YT✓ GPT✓ | ss
-  - 96 | JP | 20.4Mbps | YT✓ GPT✓ | vmess
-  - 97 | JP | 20.2Mbps | YT✓ GPT✓ | vless
-  - 99 | JP | 19.9Mbps | YT✓ GPT✓ | vless
-  - 102 | JP | 19.6Mbps | YT✓ GPT✓ | vmess
-  - 103 | JP | 19.3Mbps | YT✓ GPT✓ | vmess
-  - 105 | JP | 18.5Mbps | YT✓ GPT✓ | vless
-  - 122 | JP | 3.5Mbps | YT✓ GPT✓ | hysteria2
-  - 124 | JP | 1.8Mbps | YT✓ GPT✓ | vless
-  - 131 | JP | 0.7Mbps | YT✓ GPT✓ | vless
-  - 134 | JP | 0.5Mbps | YT✓ GPT✓ | vless
-  - 208 | JP | 0.1Mbps | YT✓ GPT✓ | hysteria2
-  - 209 | JP | 0.1Mbps | YT✓ GPT✓ | hysteria2
-  - 212 | JP | 0.1Mbps | YT✓ GPT✓ | hysteria2
-  - 221 | JP | 0.1Mbps | YT✓ GPT✓ | ss
-  - 234 | JP | 0.1Mbps | YT✓ GPT✓ | vless
-  - 235 | JP | 0.1Mbps | YT✓ GPT✓ | vmess
-  - 236 | JP | 0.1Mbps | YT✓ GPT✓ | vless
-  - 237 | JP | 0.1Mbps | YT✓ GPT✓ | vless
-  - 241 | JP | 0.1Mbps | YT✓ GPT✓ | vmess
-  - 243 | JP | 0.1Mbps | YT✓ GPT✓ | vless
-  - 249 | JP | 0.0Mbps | YT✓ GPT✓ | hysteria2
-  - 252 | JP | 0.0Mbps | YT✓ GPT✓ | hysteria2
-  - 256 | JP | 0.0Mbps | YT✓ GPT✓ | ss
-  - 259 | JP | untested-speed | YT✓ GPT✓ | vless
-  - 272 | JP | untested-speed | YT✓ GPT✗ | vless
+  - 82 | JP | 23.2Mbps | YT✓ GPT✓ | ss
+  - 83 | JP | 23.1Mbps | YT✓ GPT✓ | ss
+  - 84 | JP | 23.0Mbps | YT✓ GPT✓ | ss
+  - 85 | JP | 22.9Mbps | YT✓ GPT✓ | vless
+  - 87 | JP | 22.7Mbps | YT✓ GPT✓ | ss
+  - 89 | JP | 21.9Mbps | YT✓ GPT✓ | vless
+  - 90 | JP | 21.8Mbps | YT✓ GPT✓ | vless
+  - 91 | JP | 21.8Mbps | YT✓ GPT✓ | vless
+  - 92 | JP | 21.4Mbps | YT✓ GPT✓ | vless
+  - 93 | JP | 21.4Mbps | YT✓ GPT✓ | vless
+  - 94 | JP | 21.4Mbps | YT✓ GPT✓ | vless
+  - 95 | JP | 21.2Mbps | YT✓ GPT✓ | vless
+  - 96 | JP | 21.1Mbps | YT✓ GPT✓ | ss
+  - 97 | JP | 20.7Mbps | YT✓ GPT✓ | vmess
+  - 99 | JP | 20.5Mbps | YT✓ GPT✓ | vmess
+  - 100 | JP | 20.4Mbps | YT✓ GPT✓ | vless
+  - 101 | JP | 20.4Mbps | YT✓ GPT✓ | vless
+  - 102 | JP | 20.1Mbps | YT✓ GPT✓ | vless
+  - 105 | JP | 19.4Mbps | YT✓ GPT✓ | vmess
+  - 106 | JP | 19.4Mbps | YT✓ GPT✓ | vmess
+  - 107 | JP | 19.3Mbps | YT✓ GPT✓ | vmess
+  - 108 | JP | 19.1Mbps | YT✓ GPT✓ | vless
+  - 109 | JP | 19.0Mbps | YT✓ GPT✓ | vless
+  - 110 | JP | 18.9Mbps | YT✓ GPT✓ | vless
+  - 111 | JP | 18.9Mbps | YT✓ GPT✓ | vless
+  - 114 | JP | 18.6Mbps | YT✓ GPT✓ | vless
+  - 115 | JP | 18.6Mbps | YT✓ GPT✓ | vless
+  - 117 | JP | 16.7Mbps | YT✓ GPT✓ | vless
+  - 118 | JP | 16.5Mbps | YT✓ GPT✓ | vless
+  - 122 | JP | 15.7Mbps | YT✓ GPT✓ | vless
+  - 123 | JP | 15.7Mbps | YT✓ GPT✓ | vless
+  - 124 | JP | 15.7Mbps | YT✓ GPT✓ | vless
+  - 125 | JP | 15.5Mbps | YT✓ GPT✓ | vless
+  - 127 | JP | 14.9Mbps | YT✓ GPT✓ | vless
+  - 130 | JP | 14.3Mbps | YT✓ GPT✓ | vless
+  - 132 | JP | 13.2Mbps | YT✓ GPT✓ | vless
+  - 133 | JP | 13.0Mbps | YT✓ GPT✓ | vless
+  - 134 | JP | 12.5Mbps | YT✓ GPT✓ | vless
+  - 138 | JP | 12.0Mbps | YT✓ GPT✓ | vless
+  - 141 | JP | 9.8Mbps | YT✓ GPT✓ | vless
+  - 142 | JP | 4.5Mbps | YT✓ GPT✓ | vless
+  - 143 | JP | 4.4Mbps | YT✓ GPT✓ | vless
+  - 144 | JP | 4.2Mbps | YT✓ GPT✓ | vless
+  - 145 | JP | 3.9Mbps | YT✓ GPT✓ | vless
+  - 146 | JP | 3.9Mbps | YT✓ GPT✓ | vless
+  - 150 | JP | 0.9Mbps | YT✓ GPT✓ | ss
+  - 153 | JP | 0.7Mbps | YT✓ GPT✓ | ss
+  - 155 | JP | 0.5Mbps | YT✓ GPT✓ | ss
+  - 167 | JP | 0.3Mbps | YT✓ GPT✓ | vless
+  - 180 | JP | 0.2Mbps | YT✓ GPT✓ | ss
+  - 182 | JP | 0.2Mbps | YT✓ GPT✓ | ss
+  - 235 | JP | 0.1Mbps | YT✓ GPT✓ | ss
+  - 242 | JP | 0.1Mbps | YT✓ GPT✓ | ss
+  - 246 | JP | 0.1Mbps | YT✓ GPT✓ | vless
+  - 261 | JP | 0.1Mbps | YT✓ GPT✓ | vless
+  - 262 | JP | 0.1Mbps | YT✓ GPT✓ | vmess
+  - 267 | JP | 0.1Mbps | YT✓ GPT✓ | vmess
+  - 268 | JP | 0.1Mbps | YT✓ GPT✓ | vmess
+  - 269 | JP | 0.1Mbps | YT✓ GPT✓ | vmess
+  - 275 | JP | 0.0Mbps | YT✓ GPT✓ | hysteria2
+  - 277 | JP | 0.0Mbps | YT✓ GPT✓ | vless
+  - 278 | JP | 0.0Mbps | YT✓ GPT✓ | hysteria2
+  - 279 | JP | 0.0Mbps | YT✓ GPT✓ | vless
+  - 280 | JP | 0.0Mbps | YT✓ GPT✓ | ss
+  - 283 | JP | untested-speed | YT✓ GPT✓ | ss
+  - 287 | JP | untested-speed | YT✓ GPT✓ | vless
+  - 288 | JP | untested-speed | YT✓ GPT✓ | vless
 - name: REGION-JP
   type: url-test
   proxies:
-  - 89 | JP | 22.9Mbps | YT✓ GPT✓ | vless
-  - 90 | JP | 22.6Mbps | YT✓ GPT✓ | vmess
-  - 91 | JP | 21.5Mbps | YT✓ GPT✓ | vless
-  - 92 | JP | 21.5Mbps | YT✓ GPT✓ | vless
-  - 93 | JP | 21.3Mbps | YT✓ GPT✓ | vless
-  - 94 | JP | 21.0Mbps | YT✓ GPT✓ | vless
-  - 95 | JP | 21.0Mbps | YT✓ GPT✓ | ss
-  - 96 | JP | 20.4Mbps | YT✓ GPT✓ | vmess
-  - 97 | JP | 20.2Mbps | YT✓ GPT✓ | vless
-  - 99 | JP | 19.9Mbps | YT✓ GPT✓ | vless
-  - 102 | JP | 19.6Mbps | YT✓ GPT✓ | vmess
-  - 103 | JP | 19.3Mbps | YT✓ GPT✓ | vmess
-  - 105 | JP | 18.5Mbps | YT✓ GPT✓ | vless
-  - 122 | JP | 3.5Mbps | YT✓ GPT✓ | hysteria2
-  - 124 | JP | 1.8Mbps | YT✓ GPT✓ | vless
-  - 131 | JP | 0.7Mbps | YT✓ GPT✓ | vless
-  - 134 | JP | 0.5Mbps | YT✓ GPT✓ | vless
-  - 208 | JP | 0.1Mbps | YT✓ GPT✓ | hysteria2
-  - 209 | JP | 0.1Mbps | YT✓ GPT✓ | hysteria2
-  - 212 | JP | 0.1Mbps | YT✓ GPT✓ | hysteria2
-  - 221 | JP | 0.1Mbps | YT✓ GPT✓ | ss
-  - 234 | JP | 0.1Mbps | YT✓ GPT✓ | vless
-  - 235 | JP | 0.1Mbps | YT✓ GPT✓ | vmess
-  - 236 | JP | 0.1Mbps | YT✓ GPT✓ | vless
-  - 237 | JP | 0.1Mbps | YT✓ GPT✓ | vless
-  - 241 | JP | 0.1Mbps | YT✓ GPT✓ | vmess
-  - 243 | JP | 0.1Mbps | YT✓ GPT✓ | vless
-  - 249 | JP | 0.0Mbps | YT✓ GPT✓ | hysteria2
-  - 252 | JP | 0.0Mbps | YT✓ GPT✓ | hysteria2
-  - 256 | JP | 0.0Mbps | YT✓ GPT✓ | ss
-  - 259 | JP | untested-speed | YT✓ GPT✓ | vless
-  - 272 | JP | untested-speed | YT✓ GPT✗ | vless
+  - 82 | JP | 23.2Mbps | YT✓ GPT✓ | ss
+  - 83 | JP | 23.1Mbps | YT✓ GPT✓ | ss
+  - 84 | JP | 23.0Mbps | YT✓ GPT✓ | ss
+  - 85 | JP | 22.9Mbps | YT✓ GPT✓ | vless
+  - 87 | JP | 22.7Mbps | YT✓ GPT✓ | ss
+  - 89 | JP | 21.9Mbps | YT✓ GPT✓ | vless
+  - 90 | JP | 21.8Mbps | YT✓ GPT✓ | vless
+  - 91 | JP | 21.8Mbps | YT✓ GPT✓ | vless
+  - 92 | JP | 21.4Mbps | YT✓ GPT✓ | vless
+  - 93 | JP | 21.4Mbps | YT✓ GPT✓ | vless
+  - 94 | JP | 21.4Mbps | YT✓ GPT✓ | vless
+  - 95 | JP | 21.2Mbps | YT✓ GPT✓ | vless
+  - 96 | JP | 21.1Mbps | YT✓ GPT✓ | ss
+  - 97 | JP | 20.7Mbps | YT✓ GPT✓ | vmess
+  - 99 | JP | 20.5Mbps | YT✓ GPT✓ | vmess
+  - 100 | JP | 20.4Mbps | YT✓ GPT✓ | vless
+  - 101 | JP | 20.4Mbps | YT✓ GPT✓ | vless
+  - 102 | JP | 20.1Mbps | YT✓ GPT✓ | vless
+  - 105 | JP | 19.4Mbps | YT✓ GPT✓ | vmess
+  - 106 | JP | 19.4Mbps | YT✓ GPT✓ | vmess
+  - 107 | JP | 19.3Mbps | YT✓ GPT✓ | vmess
+  - 108 | JP | 19.1Mbps | YT✓ GPT✓ | vless
+  - 109 | JP | 19.0Mbps | YT✓ GPT✓ | vless
+  - 110 | JP | 18.9Mbps | YT✓ GPT✓ | vless
+  - 111 | JP | 18.9Mbps | YT✓ GPT✓ | vless
+  - 114 | JP | 18.6Mbps | YT✓ GPT✓ | vless
+  - 115 | JP | 18.6Mbps | YT✓ GPT✓ | vless
+  - 117 | JP | 16.7Mbps | YT✓ GPT✓ | vless
+  - 118 | JP | 16.5Mbps | YT✓ GPT✓ | vless
+  - 122 | JP | 15.7Mbps | YT✓ GPT✓ | vless
+  - 123 | JP | 15.7Mbps | YT✓ GPT✓ | vless
+  - 124 | JP | 15.7Mbps | YT✓ GPT✓ | vless
+  - 125 | JP | 15.5Mbps | YT✓ GPT✓ | vless
+  - 127 | JP | 14.9Mbps | YT✓ GPT✓ | vless
+  - 130 | JP | 14.3Mbps | YT✓ GPT✓ | vless
+  - 132 | JP | 13.2Mbps | YT✓ GPT✓ | vless
+  - 133 | JP | 13.0Mbps | YT✓ GPT✓ | vless
+  - 134 | JP | 12.5Mbps | YT✓ GPT✓ | vless
+  - 138 | JP | 12.0Mbps | YT✓ GPT✓ | vless
+  - 141 | JP | 9.8Mbps | YT✓ GPT✓ | vless
+  - 142 | JP | 4.5Mbps | YT✓ GPT✓ | vless
+  - 143 | JP | 4.4Mbps | YT✓ GPT✓ | vless
+  - 144 | JP | 4.2Mbps | YT✓ GPT✓ | vless
+  - 145 | JP | 3.9Mbps | YT✓ GPT✓ | vless
+  - 146 | JP | 3.9Mbps | YT✓ GPT✓ | vless
+  - 150 | JP | 0.9Mbps | YT✓ GPT✓ | ss
+  - 153 | JP | 0.7Mbps | YT✓ GPT✓ | ss
+  - 155 | JP | 0.5Mbps | YT✓ GPT✓ | ss
+  - 167 | JP | 0.3Mbps | YT✓ GPT✓ | vless
+  - 180 | JP | 0.2Mbps | YT✓ GPT✓ | ss
+  - 182 | JP | 0.2Mbps | YT✓ GPT✓ | ss
+  - 235 | JP | 0.1Mbps | YT✓ GPT✓ | ss
+  - 242 | JP | 0.1Mbps | YT✓ GPT✓ | ss
+  - 246 | JP | 0.1Mbps | YT✓ GPT✓ | vless
+  - 261 | JP | 0.1Mbps | YT✓ GPT✓ | vless
+  - 262 | JP | 0.1Mbps | YT✓ GPT✓ | vmess
+  - 267 | JP | 0.1Mbps | YT✓ GPT✓ | vmess
+  - 268 | JP | 0.1Mbps | YT✓ GPT✓ | vmess
+  - 269 | JP | 0.1Mbps | YT✓ GPT✓ | vmess
+  - 275 | JP | 0.0Mbps | YT✓ GPT✓ | hysteria2
+  - 277 | JP | 0.0Mbps | YT✓ GPT✓ | vless
+  - 278 | JP | 0.0Mbps | YT✓ GPT✓ | hysteria2
+  - 279 | JP | 0.0Mbps | YT✓ GPT✓ | vless
+  - 280 | JP | 0.0Mbps | YT✓ GPT✓ | ss
+  - 283 | JP | untested-speed | YT✓ GPT✓ | ss
+  - 287 | JP | untested-speed | YT✓ GPT✓ | vless
+  - 288 | JP | untested-speed | YT✓ GPT✓ | vless
   url: https://www.gstatic.com/generate_204
   interval: 300
 rules:
